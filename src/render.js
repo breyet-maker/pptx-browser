@@ -597,14 +597,14 @@ export async function renderTextBody(ctx, txBody, bx, by, bw, bh, scale, themeCo
     const indent = attrInt(pPr, 'indent', 0) * scale;
 
     // ── Bullet / list marker ─────────────────────────────────────────────────
-    const bullet = pPr ? parseBullet(pPr, defRPr, themeColors, themeData) : null;
-
+    
     // Spacing
     const spcBef = g1(pPr, 'spcBef');
     const spcAft = g1(pPr, 'spcAft');
     const lnSpc = g1(pPr, 'lnSpc');
     const defRPr = g1(pPr, 'defRPr');
-
+    
+const bullet = pPr ? parseBullet(pPr, defRPr, themeColors, themeData) : null;
     // Default font size: lstStyle (lowest) → pPr defRPr (higher) → run rPr (highest)
     let paraDefSz = defaultFontSz;
     if (lstDefRPr) {
