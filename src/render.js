@@ -868,8 +868,8 @@ const bullet = pPr ? parseBullet(pPr, defRPr, themeColors, themeData) : null;
 
       // ── Draw each run ──────────────────────────────────────────────────────
       for (const run of runs) {
-        const c = run.color;
-        ctx.fillStyle = c ? colorToCss(c) : '#000000';
+const c = run.color;
+ctx.fillStyle = c || '#000000';
 
         // Superscript / subscript: smaller font + vertical offset
         let drawY = baseline;
