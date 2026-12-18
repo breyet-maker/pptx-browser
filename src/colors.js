@@ -128,14 +128,14 @@ export function applyColorTransforms(c, transformEl) {
         r = rgb.r; g = rgb.g; b = rgb.b;
         break;
       }
-      case 'tint': {
-        // Blend toward white
-        const f = val / 100000;
-        r = Math.round(r + (255 - r) * (1 - f));
-        g = Math.round(g + (255 - g) * (1 - f));
-        b = Math.round(b + (255 - b) * (1 - f));
-        break;
-      }
+case 'tint': {
+  // Blend toward white according to OOXML tint value
+  const f = val / 100000;
+  r = Math.round(r + (255 - r) * f);
+  g = Math.round(g + (255 - g) * f);
+  b = Math.round(b + (255 - b) * f);
+  break;
+}
       case 'shade': {
         // Blend toward black
         const f = val / 100000;
